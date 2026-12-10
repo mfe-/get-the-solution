@@ -340,6 +340,16 @@ footer a {
     }
 }
 
+.cookie-preferences-link {
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    background: transparent;
+    border: 0;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
 /* required by pandoc --highlight-style=kate  */
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}

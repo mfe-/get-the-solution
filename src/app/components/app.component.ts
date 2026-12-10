@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './header.component';
 import { StickHeaderDirective } from '../stick-header.directive';
 import { Title } from '@angular/platform-browser';
+import { CookieBannerComponent } from './cookie-banner.component';
 
 @Component({
     selector: 'app-root',
@@ -14,7 +15,8 @@ import { Title } from '@angular/platform-browser';
         HeaderComponent,
         RouterOutlet,
         FooterComponent,
-        StickHeaderDirective
+        StickHeaderDirective,
+        CookieBannerComponent
     ]
 })
 export class AppComponent {

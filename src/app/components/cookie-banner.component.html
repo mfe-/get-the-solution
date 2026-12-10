@@ -1,0 +1,19 @@
+@if (cookieConsent.consent() === null) {
+  <aside class="cookie-banner" aria-label="Cookie consent">
+    <div class="cookie-banner__content">
+      <h2>Privacy & cookies</h2>
+      <p>
+        We use essential storage to operate this website. With your permission, we also use Google
+        Analytics to understand how the site is used. Analytics cookies are optional and you can
+        change your choice at any time.
+        <a routerLink="/privacy">Read our privacy policy</a>.
+      </p>
+    </div>
+    <div class="cookie-banner__actions">
+      <button type="button" class="cookie-banner__button cookie-banner__button--secondary"
+        (click)="cookieConsent.rejectAnalytics()">Reject analytics</button>
+      <button type="button" class="cookie-banner__button cookie-banner__button--primary"
+        (click)="cookieConsent.acceptAnalytics()">Accept analytics</button>
+    </div>
+  </aside>
+}

@@ -1,6 +1,7 @@
-import { Component, OnInit, TemplateRef, Inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ThemeSwitcherComponent } from './theme-switcher.component';
 import { RouterLink } from '@angular/router';
+import { CookieConsentService } from '../service/cookie-consent.service';
 
 @Component({
     selector: 'app-footer',
@@ -10,7 +11,6 @@ import { RouterLink } from '@angular/router';
     imports: [RouterLink, ThemeSwitcherComponent]
 })
 export class FooterComponent {
-
-    constructor() { };
+    readonly cookieConsent = inject(CookieConsentService);
 
 }

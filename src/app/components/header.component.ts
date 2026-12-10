@@ -1,5 +1,6 @@
-import { Component, OnInit, TemplateRef, Inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, Inject, ChangeDetectionStrategy, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AnalyticsService } from '../service/analytics.service';
 
 @Component({
     imports: [RouterLink],
@@ -15,4 +16,9 @@ export class HeaderComponent {
     };
     title = 'get-the-solution';
 
+    readonly analytics = inject(AnalyticsService);
+
+    trackNavigation(destination: string): void {
+        this.analytics.trackEvent('navigation_click', { destination });
+    }
 }

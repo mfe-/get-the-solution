@@ -1,9 +1,10 @@
-import { Component, OnInit, Inject, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, Inject, ChangeDetectionStrategy, ChangeDetectorRef, inject } from '@angular/core';
 import { BlogEntry } from 'src/app/model/BlogEntry';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IBlogService } from 'src/app/contract/IBlogService';
 import { BlogEntryComponent } from './blogEntry.component';
 import { NgFor, NgIf } from '@angular/common';
+import { AnalyticsService } from '../../service/analytics.service';
 
 @Component({
     selector: 'app-blog',
@@ -61,6 +62,8 @@ export class BlogComponent implements OnInit {
     this.cdr.detectChanges();
   }
   public async AddBlogEntry() {
+    this.analytics.trackEvent('blog_load_more', { loaded_entries: this.loadedBlogEntries });
+
     if (this.maxloadBlogEntries < this.BlogEntry.length) {
       this.maxloadBlogEntries++;
       if (this.BlogEntry.length > this.loadedBlogEntries) {
@@ -84,4 +87,5 @@ export class BlogComponent implements OnInit {
 
   }
 
+  readonly analytics = inject(AnalyticsService);
 }

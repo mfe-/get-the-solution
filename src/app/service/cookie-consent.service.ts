@@ -16,20 +16,29 @@ export class CookieConsentService {
     this.isBrowser = isPlatformBrowser(platformId);
     if (!this.isBrowser) return;
 
+    this.updateConsentMode('denied');
+
     const storedConsent = window.localStorage.getItem(CONSENT_STORAGE_KEY);
     if (storedConsent === 'accepted' || storedConsent === 'rejected') {
       this.consentState.set(storedConsent);
-      if (storedConsent === 'accepted') this.loadGoogleTagManager();
+      if (storedConsent === 'accepted') {
+        this.updateConsentMode('granted');
+        this.loadGoogleTagManager();
+      }
     }
   }
 
   acceptAnalytics(): void {
     this.saveConsent('accepted');
+    this.updateConsentMode('granted');
     this.loadGoogleTagManager();
+    this.pushConsentEvent('analytics_consent_accepted');
   }
 
   rejectAnalytics(): void {
     this.saveConsent('rejected');
+    this.updateConsentMode('denied');
+    this.pushConsentEvent('analytics_consent_rejected');
   }
 
   openPreferences(): void {
@@ -54,5 +63,47 @@ export class CookieConsentService {
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_MANAGER_ID}`;
     document.head.appendChild(script);
+  }
+
+  private updateConsentMode(mode: 'granted' | 'denied'): void {
+    if (!this.isBrowser) return;
+
+    const browserWindow = window as Window & {
+      dataLayer?: unknown[];
+      gtag?: (...args: unknown[]) => void;
+    };
+    const dataLayer = browserWindow.dataLayer ?? [];
+
+    if (!browserWindow.gtag) {
+      browserWindow.gtag = (...args: unknown[]) => dataLayer.push(args);
+    }
+    browserWindow.dataLayer = dataLayer;
+
+    if (browserWindow.gtag) {
+      browserWindow.gtag('consent', 'update', {
+        analytics_storage: mode,
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    }
+
+    if (mode === 'denied' && document.getElementById('consented-google-tag-manager') === null) {
+      browserWindow.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    }
+  }
+
+  private pushConsentEvent(eventName: string): void {
+    if (!this.isBrowser) return;
+
+    const browserWindow = window as Window & { dataLayer?: unknown[] };
+    const dataLayer = browserWindow.dataLayer ?? [];
+    dataLayer.push({ event: eventName });
+    browserWindow.dataLayer = dataLayer;
   }
 }

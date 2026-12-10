@@ -5,6 +5,7 @@ import { HeaderComponent } from './header.component';
 import { StickHeaderDirective } from '../stick-header.directive';
 import { Title } from '@angular/platform-browser';
 import { CookieBannerComponent } from './cookie-banner.component';
+import { AnalyticsService } from '../service/analytics.service';
 
 @Component({
     selector: 'app-root',
@@ -20,12 +21,14 @@ import { CookieBannerComponent } from './cookie-banner.component';
     ]
 })
 export class AppComponent {
-  constructor(@Inject(Router) private router: Router, @Inject(Title) private titleService: Title) {
+  constructor(@Inject(Router) private router: Router, @Inject(Title) private titleService: Title, private analytics: AnalyticsService) {
     //set default page title using the url
     this.router.events.subscribe((ev) => {
       if (ev instanceof NavigationEnd) { /* Your code goes here on every router change */
         if (ev.url.indexOf("blog") == -1)
-          titleService.setTitle("get-the-solution.net" + " - " + ev.url.replace("/", ""));
+          this.titleService.setTitle("get-the-solution.net" + " - " + ev.url.replace("/", ""));
+
+        this.analytics.trackPageView(this.titleService.getTitle(), ev.urlAfterRedirects);
       }
     });
   }

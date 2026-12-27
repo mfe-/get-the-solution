@@ -9,6 +9,7 @@ import { ImageResizerComponent } from './components/projects/image-resizer/image
 import { ImageResizerPrivacyPolicyComponent } from './components/projects/image-resizer/image-resizer-privacy-policy';
 import { DadPanComponent } from './components/projects/dadpan/dadpan';
 import { DadPanPrivacyPolicyComponent } from './components/projects/dadpan/dadpan-privacy-policy';
+import { BabyPhonePrivacyPolicyComponent } from './components/projects/babyphone/babyphone-privacy-policy';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { BlogCategoryComponent } from './components/blog/blog-category.component';
 import { BlogComponent } from './components/blog/blog.component';
@@ -25,6 +26,7 @@ export const routes: Routes = [
   { path: 'projects/image-resizer-privacy-policy',component: ImageResizerPrivacyPolicyComponent},
   { path: 'projects/dadpan', component: DadPanComponent },
   { path: 'projects/dadpan-privacy-policy', component: DadPanPrivacyPolicyComponent },
+  { path: 'projects/babyphone-privacy-policy', component: BabyPhonePrivacyPolicyComponent },
   { path: 'projects/file-renamer/privacy-policy', component: FileRenamerPrivacyPolicyComponent },
   { path: 'projects/discret-convolution/h/:h/x/:x', component: ConvolutionDiscretComponent },
   { path: 'projects/discret-convolution', component: ConvolutionDiscretComponent },

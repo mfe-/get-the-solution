@@ -23,6 +23,7 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
+              { "glob": "*.mp4", "input": "src/projects/babyphone/", "output": "projects/babyphone/" },
               "src/assets"
             ],
             "styles": [
@@ -57,6 +58,8 @@
                 }
               ],              
               "assets" : [
+                { "glob": "*.mp4", "input": "src/projects/babyphone/", "output": "projects/babyphone/" },
+                { "glob": "staticwebapp.config.json", "input": "src/", "output": "./" },
                 { "glob": "**/*.json", "input": "src/assets/", "output": "assets/" },
                 { "glob": "**/*.html", "input": "src/assets/", "output": "assets/" },
                 { "glob": "**/*.html", "input": "src/assets/", "output": "assets/" },

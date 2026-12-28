@@ -1,0 +1,10 @@
+{
+  "routes": [
+    {
+      "route": "/projects/babyphone/BabyPhone-Camera-Demo-427.mp4",
+      "headers": {
+        "Content-Disposition": "attachment; filename=\"BabyPhone-Camera-Demo-427.mp4\""
+      }
+    }
+  ]
+}

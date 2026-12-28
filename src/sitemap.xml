@@ -53,15 +53,27 @@
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>https://www.get-the-solution.net/projects/image-resizer-privacy-policy</loc>
+  <loc>https://www.get-the-solution.net/projects/image-resizer/privacy-policy</loc>
   <lastmod>2023-08-10</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>https://www.get-the-solution.net/projects/babyphone-privacy-policy</loc>
+  <loc>https://www.get-the-solution.net/projects/babyphone/privacy-policy</loc>
   <lastmod>2026-12-27</lastmod>
   <priority>0.64</priority>
 </url>
 
 
+<url>
+  <loc>https://www.get-the-solution.net/projects/dadpan</loc>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://www.get-the-solution.net/projects/dadpan/privacy-policy</loc>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://www.get-the-solution.net/projects/babyphone</loc>
+  <priority>0.64</priority>
+</url>
 </urlset>

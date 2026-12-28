@@ -1,9 +1,25 @@
 {
   "routes": [
     {
-      "route": "/projects/babyphone/BabyPhone-Camera-Demo-427.mp4",
+      "route": "/projects/babyphone-privacy-policy",
+      "redirect": "/projects/babyphone/privacy-policy",
+      "statusCode": 301
+    },
+    {
+      "route": "/projects/dadpan-privacy-policy",
+      "redirect": "/projects/dadpan/privacy-policy",
+      "statusCode": 301
+    },
+    {
+      "route": "/projects/image-resizer-privacy-policy",
+      "redirect": "/projects/image-resizer/privacy-policy",
+      "statusCode": 301
+    },
+    {
+      "route": "/projects/babyphone/*.mp4",
       "headers": {
-        "Content-Disposition": "attachment; filename=\"BabyPhone-Camera-Demo-427.mp4\""
+        "Content-Disposition": "attachment",
+        "Content-Type": "video/mp4"
       }
     }
   ]

@@ -9,6 +9,7 @@ import { ImageResizerComponent } from './components/projects/image-resizer/image
 import { ImageResizerPrivacyPolicyComponent } from './components/projects/image-resizer/image-resizer-privacy-policy';
 import { DadPanComponent } from './components/projects/dadpan/dadpan';
 import { DadPanPrivacyPolicyComponent } from './components/projects/dadpan/dadpan-privacy-policy';
+import { BabyPhoneComponent } from './components/projects/babyphone/babyphone';
 import { BabyPhonePrivacyPolicyComponent } from './components/projects/babyphone/babyphone-privacy-policy';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { BlogCategoryComponent } from './components/blog/blog-category.component';
@@ -23,10 +24,14 @@ export const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'projects', component: ProjectsComponent },
   { path: 'projects/image-resizer', component: ImageResizerComponent },
-  { path: 'projects/image-resizer-privacy-policy',component: ImageResizerPrivacyPolicyComponent},
+  { path: 'projects/image-resizer/privacy-policy', component: ImageResizerPrivacyPolicyComponent },
+  { path: 'projects/image-resizer-privacy-policy', redirectTo: 'projects/image-resizer/privacy-policy', pathMatch: 'full' },
   { path: 'projects/dadpan', component: DadPanComponent },
-  { path: 'projects/dadpan-privacy-policy', component: DadPanPrivacyPolicyComponent },
-  { path: 'projects/babyphone-privacy-policy', component: BabyPhonePrivacyPolicyComponent },
+  { path: 'projects/dadpan/privacy-policy', component: DadPanPrivacyPolicyComponent },
+  { path: 'projects/dadpan-privacy-policy', redirectTo: 'projects/dadpan/privacy-policy', pathMatch: 'full' },
+  { path: 'projects/babyphone', component: BabyPhoneComponent },
+  { path: 'projects/babyphone/privacy-policy', component: BabyPhonePrivacyPolicyComponent },
+  { path: 'projects/babyphone-privacy-policy', redirectTo: 'projects/babyphone/privacy-policy', pathMatch: 'full' },
   { path: 'projects/file-renamer/privacy-policy', component: FileRenamerPrivacyPolicyComponent },
   { path: 'projects/discret-convolution/h/:h/x/:x', component: ConvolutionDiscretComponent },
   { path: 'projects/discret-convolution', component: ConvolutionDiscretComponent },
